@@ -1,0 +1,619 @@
+/* =====================================================
+   TaskFlow
+   ===================================================== */
+
+
+:root {
+
+    --bg: #0f0f0f;
+    --card: #181818;
+    --card-hover: #202020;
+
+    --text: #ffffff;
+    --muted: #a7a7a7;
+
+    --primary: #7c3aed;
+    --primary-soft: rgba(124,58,237,.15);
+
+    --success: #22c55e;
+    --danger: #ef4444;
+
+    --border: rgba(255,255,255,.08);
+
+    --radius:18px;
+}
+
+
+
+/* =====================
+   Base
+===================== */
+
+
+* {
+
+    box-sizing:border-box;
+
+    margin:0;
+
+    padding:0;
+}
+
+
+body {
+
+    min-height:100vh;
+
+    background:
+        linear-gradient(
+            180deg,
+            #171717,
+            #0f0f0f
+        );
+
+    color:var(--text);
+
+    font-family:
+        Inter,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    display:flex;
+
+    justify-content:center;
+
+    padding:30px 15px;
+}
+
+
+
+/* =====================
+   Aplicación
+===================== */
+
+
+.app {
+
+    width:100%;
+
+    max-width:680px;
+}
+
+
+.app__margen {
+
+    display:none;
+}
+
+
+
+/* =====================
+   Encabezado
+===================== */
+
+
+.app__header {
+
+    background:var(--card);
+
+    padding:25px;
+
+    border-radius:var(--radius);
+
+    border:1px solid var(--border);
+
+    margin-bottom:18px;
+}
+
+
+.app__header h1 {
+
+    font-size:2rem;
+
+    font-weight:800;
+
+    letter-spacing:-1px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+}
+
+
+.app__header h1::before {
+
+    content:"👤";
+
+    font-size:1.7rem;
+}
+
+
+
+.app__folio {
+
+    font-size:.75rem;
+
+    background:var(--primary);
+
+    color:white;
+
+    padding:5px 12px;
+
+    border-radius:20px;
+}
+
+
+.subtitle {
+
+    margin-top:8px;
+
+    color:var(--muted);
+
+}
+
+
+
+/* =====================
+   Formulario para nueva tarea
+===================== */
+
+
+.form-tarea {
+
+    background:var(--card);
+
+    padding:20px;
+
+    border-radius:var(--radius);
+
+    border:1px solid var(--border);
+
+    display:flex;
+
+    gap:12px;
+
+    margin-bottom:18px;
+}
+
+
+
+.form-tarea input {
+
+    flex:1;
+
+    background:#242424;
+
+    border:none;
+
+    border-radius:30px;
+
+    padding:14px 18px;
+
+    color:white;
+
+    font-size:.95rem;
+}
+
+
+.form-tarea input::placeholder {
+
+    color:#777;
+}
+
+
+.form-tarea input:focus {
+
+    outline:2px solid var(--primary);
+}
+
+
+
+.form-tarea button {
+
+    background:var(--primary);
+
+    color:white;
+
+    border:none;
+
+    border-radius:30px;
+
+    padding:0 22px;
+
+    cursor:pointer;
+
+    font-weight:700;
+
+    transition:.2s;
+}
+
+
+
+.form-tarea button:hover {
+
+    transform:scale(1.04);
+
+}
+
+
+
+/* =====================
+   Filtros
+===================== */
+
+
+.filtro {
+
+    display:flex;
+
+    gap:10px;
+
+    margin-bottom:18px;
+}
+
+
+.filtro input,
+.filtro select {
+
+    background:var(--card);
+
+    color:white;
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+
+    padding:12px;
+
+}
+
+
+.filtro input {
+
+    flex:1;
+}
+
+
+.filtro input:focus,
+.filtro select:focus {
+
+    outline:1px solid var(--primary);
+}
+
+
+
+/* =====================
+   Acciones API
+===================== */
+
+
+.acciones-api {
+
+    display:flex;
+
+    gap:10px;
+
+    align-items:center;
+
+    margin-bottom:18px;
+}
+
+
+.acciones-api button {
+
+    background:transparent;
+
+    border:1px solid var(--border);
+
+    color:white;
+
+    padding:9px 16px;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+}
+
+
+.acciones-api button:hover {
+
+    background:white;
+
+    color:black;
+}
+
+
+.estado-api {
+
+    color:var(--muted);
+
+    font-size:.8rem;
+}
+
+
+
+/* =====================
+   Lista de tareas
+===================== */
+
+
+.lista-tareas {
+
+    list-style:none;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+}
+
+
+
+/* Tarea individual */
+
+
+.tarea {
+
+    background:var(--card);
+
+    border-radius:var(--radius);
+
+    padding:20px;
+
+    border:1px solid var(--border);
+
+    transition:.25s;
+}
+
+
+
+.tarea:hover {
+
+    background:var(--card-hover);
+
+    transform:translateY(-2px);
+}
+
+
+.tarea--resaltada {
+
+    border-color:var(--primary);
+}
+
+
+
+/* Contenido */
+
+
+.tarea__info {
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:7px;
+}
+
+
+.tarea__descripcion {
+
+    font-size:1.05rem;
+
+    font-weight:700;
+}
+
+
+
+.tarea__meta {
+
+    color:var(--muted);
+
+    font-size:.8rem;
+}
+
+
+.tarea__contador {
+
+    color:#a78bfa;
+
+    font-size:.8rem;
+
+}
+
+
+
+/* =====================
+   Acciones de la tarea (completar / eliminar)
+===================== */
+
+
+.tarea__acciones {
+
+    display:flex;
+
+    gap:10px;
+
+    margin-top:15px;
+
+    padding-top:12px;
+
+    border-top:1px solid var(--border);
+}
+
+
+
+.tarea__acciones button {
+
+    background:none;
+
+    border:none;
+
+    color:var(--muted);
+
+    cursor:pointer;
+
+    font-size:.85rem;
+
+    padding:7px 12px;
+
+    border-radius:20px;
+
+}
+
+
+.tarea__acciones button:hover {
+
+    background:#303030;
+
+}
+
+
+
+.btn-completar:hover {
+
+    color:var(--success)!important;
+
+}
+
+
+.btn-eliminar:hover {
+
+    color:var(--danger)!important;
+
+}
+
+
+
+/* =====================
+   Completadas
+===================== */
+
+
+.tarea--completada {
+
+    opacity:.6;
+}
+
+
+.tarea--completada .tarea__descripcion {
+
+    text-decoration:line-through;
+
+}
+
+
+
+/* =====================
+   Notificaciones
+===================== */
+
+
+.notificaciones {
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    margin-bottom:15px;
+}
+
+
+
+.notificacion {
+
+    background:var(--card);
+
+    border-radius:12px;
+
+    padding:12px;
+
+    color:var(--muted);
+
+    border-left:4px solid var(--primary);
+}
+
+
+.notificacion--exito {
+
+    border-color:var(--success);
+}
+
+
+.notificacion--error {
+
+    border-color:var(--danger);
+}
+
+
+
+/* =====================
+   Footer
+===================== */
+
+
+.app__footer {
+
+    margin-top:25px;
+
+    text-align:center;
+
+    color:var(--muted);
+
+    font-size:.8rem;
+}
+
+
+
+/* =====================
+   Responsive
+===================== */
+
+
+@media(max-width:600px){
+
+
+    body {
+
+        padding:15px 10px;
+    }
+
+
+    .form-tarea {
+
+        flex-direction:column;
+    }
+
+
+    .form-tarea button {
+
+        height:45px;
+    }
+
+
+    .filtro {
+
+        flex-direction:column;
+    }
+
+
+    .tarea {
+
+        padding:16px;
+    }
+
+
+    .acciones-api {
+
+        flex-direction:column;
+
+        align-items:stretch;
+    }
+
+}

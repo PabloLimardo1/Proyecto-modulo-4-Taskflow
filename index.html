@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Bitácora de tareas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app">
+    <div class="app__margen" aria-hidden="true"></div>
+
+    <header class="app__header">
+      <h1>TaskFlow</h1>.
+      <p class="subtitle">una bitácora simple para lo que hay que hacer hoy</p>
+    </header>
+
+    <!-- Formulario para crear tareas -->
+    <form id="form-tarea" class="form-tarea">
+      <input
+        type="text"
+        id="input-descripcion"
+        placeholder="Descripción de la tarea..."
+        required
+      >
+      <input
+        type="datetime-local"
+        id="input-fecha-limite"
+        title="Fecha límite (opcional)"
+      >
+      <button type="submit">Agregar tarea</button>
+    </form>
+
+    <!-- Buscador / filtro en vivo -->
+    <div class="filtro">
+      <input
+        type="text"
+        id="input-buscar"
+        placeholder="Buscar tarea... (se filtra mientras escribís)"
+      >
+      <select id="select-filtro-estado">
+        <option value="todas">Todas</option>
+        <option value="pendiente">Pendientes</option>
+        <option value="completada">Completadas</option>
+      </select>
+    </div>
+
+    <!-- Acciones de API / almacenamiento -->
+    <div class="acciones-api">
+      <button id="btn-cargar-api">Cargar tareas de ejemplo (API)</button>
+      <button id="btn-sincronizar">Sincronizar con API</button>
+      <span id="estado-api" class="estado-api"></span>
+    </div>
+
+    <!-- Notificaciones -->
+    <div id="notificaciones" class="notificaciones"></div>
+
+    <!-- Lista de tareas -->
+    <ul id="lista-tareas" class="lista-tareas"></ul>
+
+    <footer class="app__footer">
+      <small id="resumen-tareas"></small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
